@@ -13,7 +13,7 @@
             <div class="main-header-left">
                 <div class="logo">
                     <span class="icon">
-                        <img src="box.png" alt="Store Logo" style="height: 38px; width: auto;">
+                        <img src="box.png" alt="Store Logo" class="logo-img">
                     </span>
                     StockTalk
                 </div>
@@ -99,16 +99,16 @@
                     <!-- Manage User Accounts (Owner Only - Collapsible Dropdown) -->
                     <div class="card" id="manage-watchers-card">
                         <h2>Manage User Accounts</h2>
-                        <p style="margin-top: 0; margin-bottom: 12px; color: var(--text-muted); font-size: 13.6px;">
+                        <p class="card-subtitle">
                             Create a Store Watcher login linked to your store inventory.
                         </p>
 
-                        <details id="watcher-dropdown" style="background-color: var(--background); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 12px;">
-                            <summary style="cursor: pointer; font-weight: 600; color: var(--secondary); outline: none; user-select: none;">
+                        <details id="watcher-dropdown" class="watcher-details">
+                            <summary class="watcher-summary">
                                 + Add New Watcher Account
                             </summary>
                             
-                            <form id="watcher-form" style="margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border);">
+                            <form id="watcher-form" class="watcher-form">
                                 <div class="form-group">
                                     <label for="watcher-name">Watcher Name:</label>
                                     <input type="text" id="watcher-name" required placeholder="e.g., Bantay 1">
@@ -126,13 +126,13 @@
                         </details>
 
                         <div id="watcher-message" class="message"></div>
-                        <div id="watcher-list" style="margin-top: 15px;"></div>
+                        <div id="watcher-list" class="watcher-list"></div>
                     </div>
 
                     <!-- End of day action (Owner Only) -->
                     <div class="card reset-card" id="end-of-day-card">
                         <h2>End of Day</h2>
-                        <p style="margin-top: 0; margin-bottom: 15px; color: var(--text-muted); font-size: 14.4px;">
+                        <p class="card-subtitle-lg">
                             Save today's totals to History and reset sold counters back to zero.
                         </p>
                         <button id="reset-daily-btn" class="btn-reset-history full-width">Reset & Save to History</button>
