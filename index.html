@@ -23,6 +23,7 @@
             <div class="main-header-right">
                 <div class="nav-tabs">
                     <button id="tab-dashboard" class="btn-tab-dashboard active" onclick="switchTab('dashboard')">Dashboard</button>
+                    <button id="tab-utang" class="btn-tab-history" onclick="switchTab('utang')">Utang Listahan</button>
                     <button id="tab-history" class="btn-tab-history" onclick="switchTab('history')">History</button>
                 </div>
                 <button id="logout-btn" class="btn-logout-header">Log out</button>
@@ -175,6 +176,69 @@
             </div>
         </div>
 
+        <!-- Shared Utang Listahan View (Accessible by both Store Owner & Store Watcher) -->
+        <div id="utang-view" class="view-container hidden">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>Active Utang Accounts</h3>
+                    <p id="utang-active-count" class="stat-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Uncollected Utang</h3>
+                    <p id="utang-total-balance" class="stat-value error">Php 0.00</p>
+                </div>
+            </div>
+
+            <div class="layout-grid">
+                <div class="left-panel">
+                    <div class="card">
+                        <h2>Record New Utang</h2>
+                        <form id="utang-form">
+                            <div class="form-group">
+                                <label for="utang-customer">Customer Name:</label>
+                                <input type="text" id="utang-customer" required placeholder="e.g., Aling Nena">
+                            </div>
+                            <div class="form-group">
+                                <label for="utang-items">Items / Notes:</label>
+                                <input type="text" id="utang-items" required placeholder="e.g., 2x Kopiko Blanca, 1x Lucky Me">
+                            </div>
+                            <div class="form-group">
+                                <label for="utang-amount">Total Amount (Php):</label>
+                                <input type="number" id="utang-amount" required step="0.01" min="0.01" placeholder="0.00">
+                            </div>
+                            <button type="submit" class="btn-add-product full-width">Add to Utang List</button>
+                        </form>
+                        <div id="utang-message" class="message"></div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="card table-card">
+                        <h2>Utang Listahan</h2>
+                        <div id="utang-loading">Loading utang records...</div>
+                        <div class="table-responsive">
+                            <table id="utang-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                        <th>Recorded By</th>
+                                        <th class="text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="utang-list">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- History view (Owner Only) -->
         <div id="history-view" class="view-container hidden">
             <div class="card">
@@ -209,7 +273,7 @@
             </div>
             <div id="chatbot-messages" class="chatbot-messages">
                 <div class="message ai-message">
-                    Hello! I'm your store assistant. You can ask me to check stock or sell items for you.
+                    Hello! I'm your store assistant. You can ask me to check stock, sell items, or manage your Utang Listahan.
                 </div>
             </div>
             <form id="chatbot-form" class="chatbot-input-area">

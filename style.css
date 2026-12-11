@@ -389,6 +389,10 @@ table {
     margin-top: 10px;
 }
 
+#utang-table {
+    min-width: 680px;
+}
+
 th, td {
     padding: 15px;
     text-align: left;
@@ -732,6 +736,10 @@ th {
 
     .table-responsive table {
         min-width: 540px;
+    }
+
+    #utang-table {
+        min-width: 680px;
     }
 
     .chatbot-toggle-btn {
